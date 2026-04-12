@@ -8,7 +8,7 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/product_db}
     username: ${SPRING_DATASOURCE_USERNAME:root}
-    password: ${SPRING_DATASOURCE_PASSWORD:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root} 
 
   jpa:
     hibernate:
@@ -25,3 +25,6 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
+
+
+#    this application.yml file configures the product-service application. It sets the server port to 8081 and defines the datasource properties for connecting to a MySQL database, with default values that can be overridden by environment variables. The JPA settings specify that Hibernate should automatically update the database schema and show SQL statements in the logs. The Eureka client configuration points to the Eureka server URL, which can also be set via an environment variable. Finally, it enables Springdoc API documentation and Swagger UI for easy API exploration.

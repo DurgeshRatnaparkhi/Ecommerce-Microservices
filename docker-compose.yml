@@ -44,3 +44,9 @@ services:
 
 volumes:
   mysql_data:
+
+#    this docker-compose file defines three services: eureka-server,
+#  mysql-db, and product-service. The eureka-server is built from a Dockerfile named dockerfile-eureka,
+#  while the product-service is built from dockerfile-product. The mysql-db service uses the official MySQL 8 image and sets up a database with the name product_db and root password as root.
+#  The product-service depends on both the mysql-db and eureka-server services, ensuring that they are healthy before starting. Environment variables are set for the product-service to connect to the MySQL database and Eureka server.
+#  A volume named mysql_data is created to persist MySQL data.
