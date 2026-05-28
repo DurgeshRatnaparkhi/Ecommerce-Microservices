@@ -42,6 +42,19 @@ services:
       - SPRING_DATASOURCE_PASSWORD=root
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka
 
+  # ✅ ADD HERE (same level as others)
+  api-gateway:
+    build:
+      context: .
+      dockerfile: dockerfile-api-gateway
+    container_name: api-gateway
+    ports:
+      - "9090:9090"
+    depends_on:
+      - eureka-server
+      - product-service
+
+# ✅ KEEP volumes ALWAYS AT BOTTOM
 volumes:
   mysql_data:
 

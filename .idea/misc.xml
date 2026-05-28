@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/PRODUCT-SERVICE/pom.xml" />
         <option value="$PROJECT_DIR$/EUREKA-SERVICE/pom.xml" />
+        <option value="$PROJECT_DIR$/API-GATEWAY/pom.xml" />
       </list>
     </option>
   </component>

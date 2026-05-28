@@ -1,0 +1,30 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      routes:
+        - id: product-service
+          uri: lb://PRODUCT-SERVICE
+          predicates:
+            - Path=/product/**
+          filters:
+            - StripPrefix=1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka
+
+  instance:
+    prefer-ip-address: true
+
+#      this application.yml file configures the API Gateway application.
+#  It sets the server port to 9090 and defines a route for the product-service,
+#  which is registered with Eureka. The route uses load balancing (lb) to forward
+#  requests with the path /product/** to the PRODUCT-SERVICE. The Eureka client configuration points to the Eureka server URL,
+#  allowing the API Gateway to discover the product-service instances registered with Eureka.

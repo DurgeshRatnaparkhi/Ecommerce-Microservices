@@ -1,6 +1,6 @@
-FROM openjdk:17-jdk-slim
+FROM eclipse-temurin:17-jdk
 WORKDIR /app
-COPY target/api-gateway.jar app.jar
+COPY API-GATEWAY/target/*.jar app.jar
 ENTRYPOINT ["java","-jar","app.jar"]
 
 # this Dockerfile is for the API Gateway service. It uses the OpenJDK 17 image as the base, sets the working directory to /app, copies the built JAR file from the target directory to the container,
